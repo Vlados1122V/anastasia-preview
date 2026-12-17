@@ -1,0 +1,33 @@
+@media (prefers-reduced-motion: no-preference) {
+  body, .site-header, .hero-shell, .button, .service-card, .service-toggle i { transition: background-color 260ms, border-color 260ms, color 260ms, rotate 260ms; }
+  .portrait-orbit path:first-child { stroke-dasharray: 1; animation: trace 1.5s ease-out both; }
+  .portrait-mark { animation: rosette-enter 1.45s cubic-bezier(.18,.65,.35,1) both; }
+  .service-icon .icon-action { transition: transform 270ms ease; }
+  .service-card[open] .icon-action, .service-card summary:focus-visible .icon-action { transform: translate(3px, -3px); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .service-card summary:hover .icon-action { transform: translate(3px, -3px); }
+}
+@keyframes trace {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes rosette-enter {
+  from { rotate: -25deg; scale: .83; }
+  to { rotate: 0deg; scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .portrait-orbit { transform: none; }
+}
+@media (forced-colors: active) {
+  :focus-visible, .choicelist input:focus-visible + span { outline-color: Highlight; }
+  .button, .task, .service-card, .price-card, .demo-box, .brief-card, .menu-panel { border-color: ButtonText; }
+  .button--primary, .task[aria-current], .choicelist input:checked + span {
+    forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight;
+  }
+  .palette button::before { background: Canvas; border: 2px solid ButtonText; }
+  .palette button[aria-pressed="true"]::before { background: Highlight; outline-color: Highlight; }
+  .film-cover i { color: ButtonText; border-color: ButtonText; background: ButtonFace; }
+}
